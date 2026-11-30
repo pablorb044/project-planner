@@ -5,9 +5,11 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from sqlalchemy import (
+    and_,
     CheckConstraint,
     DateTime,
     ForeignKey,
+    ForeignKeyConstraint,
     Index,
     String,
     Text,
@@ -85,6 +87,11 @@ class ProjectSection(Base):
             "section_type",
             name="uq_project_sections_project_type",
         ),
+        UniqueConstraint(
+            "id",
+            "project_id",
+            name="uq_project_sections_id_project",
+        ),
         CheckConstraint(
             "section_type IN ('definition', 'feasibility', "
             "'technical_design', 'scope', 'roadmap')",
@@ -93,6 +100,10 @@ class ProjectSection(Base):
         CheckConstraint(
             "status IN ('not_started', 'in_progress', 'completed')",
             name="ck_project_sections_status",
+        ),
+        CheckConstraint(
+            "jsonb_typeof(content) = 'object'",
+            name="ck_project_sections_content_object",
         ),
     )
 
@@ -141,6 +152,21 @@ class ProjectSection(Base):
 
     messages: Mapped[list[Message]] = relationship(
         back_populates="section",
+        primaryjoin=lambda: and_(
+            ProjectSection.id == Message.section_id,
+            ProjectSection.project_id == Message.project_id,
+        ),
+        foreign_keys=lambda: [Message.section_id],
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+    decisions: Mapped[list[ProjectDecision]] = relationship(
+        back_populates="section",
+        primaryjoin=lambda: and_(
+            ProjectSection.id == ProjectDecision.section_id,
+            ProjectSection.project_id == ProjectDecision.project_id,
+        ),
+        foreign_keys=lambda: [ProjectDecision.section_id],
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
@@ -150,9 +176,24 @@ class ProjectDecision(Base):
     __tablename__ = "project_decisions"
 
     __table_args__ = (
+        CheckConstraint(
+            "status IN ('active', 'replaced')",
+            name="ck_project_decisions_status",
+        ),
+        ForeignKeyConstraint(
+            ["section_id", "project_id"],
+            ["project_sections.id", "project_sections.project_id"],
+            ondelete="CASCADE",
+            name="fk_project_decisions_section_project",
+        ),
         Index(
             "ix_project_decisions_project_created",
             "project_id",
+            "created_at",
+        ),
+        Index(
+            "ix_project_decisions_section_created",
+            "section_id",
             "created_at",
         ),
     )
@@ -168,12 +209,22 @@ class ProjectDecision(Base):
         ForeignKey("projects.id", ondelete="CASCADE"),
         nullable=False,
     )
+    section_id: Mapped[UUID] = mapped_column(
+        Uuid,
+        nullable=False,
+    )
     title: Mapped[str] = mapped_column(
         String(200),
         nullable=False,
     )
     description: Mapped[str] = mapped_column(
         Text,
+        nullable=False,
+    )
+    status: Mapped[str] = mapped_column(
+        String(20),
+        default="active",
+        server_default=text("'active'"),
         nullable=False,
     )
     created_at: Mapped[datetime] = mapped_column(
@@ -185,6 +236,14 @@ class ProjectDecision(Base):
     project: Mapped[Project] = relationship(
         back_populates="decisions",
     )
+    section: Mapped[ProjectSection] = relationship(
+        back_populates="decisions",
+        primaryjoin=lambda: and_(
+            ProjectSection.id == ProjectDecision.section_id,
+            ProjectSection.project_id == ProjectDecision.project_id,
+        ),
+        foreign_keys=lambda: [ProjectDecision.section_id],
+    )
 
 
 class Message(Base):
@@ -194,6 +253,12 @@ class Message(Base):
         CheckConstraint(
             "role IN ('user', 'agent')",
             name="ck_messages_role",
+        ),
+        ForeignKeyConstraint(
+            ["section_id", "project_id"],
+            ["project_sections.id", "project_sections.project_id"],
+            ondelete="CASCADE",
+            name="fk_messages_section_project",
         ),
         Index(
             "ix_messages_project_created",
@@ -220,7 +285,6 @@ class Message(Base):
     )
     section_id: Mapped[UUID] = mapped_column(
         Uuid,
-        ForeignKey("project_sections.id", ondelete="CASCADE"),
         nullable=False,
     )
     role: Mapped[str] = mapped_column(
@@ -242,6 +306,11 @@ class Message(Base):
     )
     section: Mapped[ProjectSection] = relationship(
         back_populates="messages",
+        primaryjoin=lambda: and_(
+            ProjectSection.id == Message.section_id,
+            ProjectSection.project_id == Message.project_id,
+        ),
+        foreign_keys=lambda: [Message.section_id],
     )
 
 
@@ -293,6 +362,10 @@ class ChangeProposal(Base):
             "ix_change_proposals_project_created",
             "project_id",
             "created_at",
+        ),
+        CheckConstraint(
+            "jsonb_typeof(content) = 'object'",
+            name="ck_change_proposals_content_object",
         ),
     )
 
