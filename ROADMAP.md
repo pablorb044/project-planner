@@ -1,4 +1,3 @@
-
 # ROADMAP.md
 
 # PROJECT PLANNER — Roadmap de desarrollo
@@ -31,12 +30,13 @@
 - Preparar PostgreSQL local. x
 - Configurar SQLAlchemy. x
 - Configurar Alembic y primeras migraciones. x
-- Diseñar los modelos iniciales. x
+- Diseñar los seis modelos de datos iniciales. x
+- Implementar las relaciones entre modelos y las reglas de eliminación en cascada. x
 - Implementar la conexión entre backend y base de datos. x
-- Crear operaciones básicas de persistencia. x
+- Incorporar restricciones e índices para garantizar la integridad de los datos. x
 - Comprobar el funcionamiento mediante tests. x
 
-**Resultado:** backend conectado a PostgreSQL y capaz de guardar y recuperar información.
+**Resultado:** estructura de base de datos implementada, migrada y verificada mediante pruebas. Preparada para desarrollar los servicios de persistencia de la aplicación.
 
 ## Fase 3 — Acceso y ciclo de vida de proyectos
 
@@ -62,26 +62,44 @@
 - Crear la estructura visual de la landing: Hero, franja de valores y etapas de planificación. x
 - Completar el footer de la landing. x
 - Implementar creación y recuperación de proyectos. x
-- Crear el espacio de trabajo principal. x
-- Preparar el panel de planificación y el panel del agente. x
+- Crear la estructura visual del workspace. x
+- Preparar el área de conversación y el espacio de planificación. x
 - Incorporar navegación entre las cinco secciones. x
+- Adaptar la estructura inicial a diferentes tamaños de pantalla. x
 
-**Resultado:** interfaz visual de bienvenida implementada y estructura principal del workspace preparada para continuar su desarrollo.
+**Resultado:** landing completada y estructura visual del workspace implementada, con navegación y acceso integrados. Pendiente conectar sus funcionalidades con la lógica de negocio.
 
-## Fase 5 — Planificación estructurada
+## Fase 5 — Servicios y planificación estructurada
 
 **Estimación: 20–25 horas**
 
-- Implementar la estructura de las cinco fases.
-- Crear endpoints para consultar y actualizar información.
-- Persistir los datos de cada apartado.
-- Implementar el registro de decisiones aprobadas.
-- Preparar validaciones de datos.
-- Comprobar que la información se conserva correctamente.
+- Organizar la capa de servicios y la lógica de negocio del backend.
+- Implementar la consulta de información de las cinco secciones.
+- Implementar la actualización de la información estructurada.
+- Persistir y recuperar los datos de cada apartado.
+- Implementar la gestión del registro de decisiones.
+- Preparar las validaciones de los datos de planificación.
+- Garantizar la integridad de las operaciones entre proyectos y secciones.
+- Comprobar la persistencia y recuperación mediante tests.
 
-**Resultado:** el proyecto puede almacenar y consultar su planificación sin depender todavía de la IA.
+**Resultado:** backend capaz de gestionar la planificación estructurada de los proyectos sin depender de la IA.
 
-## Fase 6 — Integración del agente IA
+## Fase 6 — Historial y gestión del contexto
+
+**Estimación: 18–22 horas**
+
+- Implementar la persistencia de mensajes por proyecto y sección.
+- Crear las operaciones para guardar y recuperar conversaciones.
+- Recuperar el historial correspondiente a cada sección.
+- Implementar la gestión del resumen contextual compartido.
+- Preparar la actualización del resumen a partir de la conversación.
+- Combinar información estructurada, resumen contextual y mensajes recientes.
+- Evitar enviar todo el historial al modelo en cada petición.
+- Comprobar la continuidad de las conversaciones entre sesiones.
+
+**Resultado:** sistema de conversaciones persistentes y gestión de contexto preparado para alimentar al agente IA.
+
+## Fase 7 — Integración del agente IA
 
 **Estimación: 28–34 horas**
 
@@ -90,52 +108,45 @@
 - Diseñar las instrucciones principales del agente.
 - Implementar el flujo de conversación.
 - Crear la herramienta `get_project_information`.
-- Crear la herramienta `create_change_proposal`.
-- Conectar el agente con los datos del proyecto.
+- Conectar la herramienta con la información estructurada del proyecto.
+- Integrar el agente con el historial y el contexto compartido.
+- Gestionar preguntas, información incompleta, riesgos y contradicciones.
 - Gestionar errores, límites y respuestas del proveedor.
 - Realizar pruebas iterativas del comportamiento.
 
-**Resultado:** agente conversacional capaz de asesorar y consultar información del proyecto.
-
-## Fase 7 — Historial y gestión del contexto
-
-**Estimación: 18–22 horas**
-
-- Guardar los mensajes en PostgreSQL.
-- Recuperar el historial de conversación.
-- Preparar el resumen contextual.
-- Implementar su actualización periódica.
-- Combinar información estructurada, resumen y mensajes recientes.
-- Comprobar la continuidad de conversaciones entre sesiones.
-
-**Resultado:** el agente conserva el contexto relevante sin enviar toda la conversación en cada petición.
+**Resultado:** agente conversacional capaz de asesorar sobre la planificación, consultar información del proyecto y mantener el contexto relevante.
 
 ## Fase 8 — Propuestas y autorización de cambios
 
 **Estimación: 16–20 horas**
 
-- Persistir las propuestas de modificación.
+- Implementar la creación y persistencia de propuestas de modificación.
+- Crear la herramienta `create_change_proposal`.
 - Mostrar al usuario qué quiere cambiar el agente y por qué.
 - Solicitar autorización explícita.
 - Reconocer la aceptación o el rechazo de una propuesta concreta.
 - Aplicar cambios únicamente después de una aceptación inequívoca.
 - Actualizar la planificación y el registro de decisiones.
+- Conservar el historial de decisiones sustituidas.
 - Probar que las respuestas ambiguas nunca producen modificaciones.
 
-**Resultado:** el agente puede proponer cambios, pero el usuario conserva siempre el control.
+**Resultado:** el agente puede proponer cambios, pero el usuario conserva siempre el control de la planificación.
 
 ## Fase 9 — Integración completa del frontend
 
 **Estimación: 25–32 horas**
 
 - Implementar el chat completo.
+- Enviar y recuperar mensajes mediante el backend.
 - Mostrar y recuperar conversaciones anteriores.
-- Conectar las cinco secciones con el backend.
+- Conectar las cinco secciones con sus datos estructurados.
 - Permitir consultar y actualizar la planificación.
-- Integrar la visualización de propuestas.
+- Integrar la visualización y gestión de propuestas.
 - Reflejar los cambios autorizados.
-- Mejorar navegación, estados y mensajes de error.
-- Adaptar la interfaz a diferentes tamaños de pantalla.
+- Mostrar el estado y progreso de cada sección.
+- Implementar estados de carga y mensajes de error.
+- Mejorar navegación y experiencia de uso.
+- Revisar la adaptación a diferentes tamaños de pantalla.
 
 **Resultado:** aplicación funcional de principio a fin desde la interfaz.
 
@@ -145,10 +156,11 @@
 
 - Ampliar tests con Pytest.
 - Ampliar tests con Vitest.
-- Probar los flujos principales.
+- Probar los flujos principales de la aplicación.
 - Comprobar persistencia y recuperación.
 - Revisar seguridad y validación de entradas.
 - Comprobar límites y errores de Gemini.
+- Probar la autorización de propuestas y la integridad de las decisiones.
 - Corregir errores encontrados.
 - Verificar el funcionamiento de GitHub Actions.
 
@@ -164,6 +176,7 @@
 - Configurar variables de entorno y CORS.
 - Comprobar conexión entre servicios.
 - Verificar persistencia y funcionamiento en producción.
+- Comprobar los principales flujos de la aplicación desplegada.
 
 **Resultado:** PROJECT PLANNER desplegado y accesible públicamente.
 
@@ -177,7 +190,7 @@
 - Incluir las fases y decisiones relevantes.
 - Comprobar legibilidad y formato.
 
-**Resultado:** usuario puede descargar un resumen presentable de su proyecto.
+**Resultado:** el usuario puede descargar un resumen presentable de su proyecto.
 
 La exportación PDF es deseable, pero no debe bloquear la finalización del MVP si el tiempo se complica.
 
@@ -201,11 +214,12 @@ Consideraremos terminado el MVP cuando:
 
 - El usuario pueda crear y recuperar proyectos.
 - Pueda planificar sus proyectos mediante conversación.
-- El agente consulte la información estructurada y conserve contexto.
-- Las cinco fases funcionen correctamente.
+- El agente consulte la información estructurada y conserve el contexto relevante.
+- Las cinco secciones de planificación funcionen correctamente.
 - Las modificaciones requieran autorización explícita.
-- Los datos persistan entre sesiones.
-- Se puedan eliminar proyectos.
+- Las decisiones aprobadas queden registradas y se conserve su historial.
+- Los datos y las conversaciones persistan entre sesiones.
+- Se puedan eliminar proyectos y sus datos asociados.
 - La aplicación esté desplegada.
 - Las funcionalidades principales tengan pruebas automatizadas.
 

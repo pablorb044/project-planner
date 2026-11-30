@@ -195,4 +195,37 @@ Continuar con la implementación de la persistencia de conversaciones por secci�
 ### Commits realizados
 Pendientes de registrar.
 
+---
+
+## Sesión 7 — 30/11/2026
+
+### Hitos alcanzados
+
+- Revisión y consolidación de los seis modelos de datos y sus relaciones ORM.
+- Verificación de las claves foráneas compuestas entre mensajes, decisiones y secciones, garantizando la integridad entre proyectos.
+- Incorporación de restricciones `CHECK` en PostgreSQL para garantizar que los campos JSONB de `ProjectSection` y `ChangeProposal` almacenen objetos JSON.
+- Creación y aplicación de la migración Alembic `0877859bc4e6`.
+- Verificación de las nuevas restricciones directamente en PostgreSQL.
+- Ampliación de los tests de `ChangeProposal` y `ProjectSection` para comprobar el rechazo de valores JSON que no sean objetos mediante SQL directo.
+- Revisión de las relaciones, restricciones, índices, valores por defecto y reglas de eliminación en cascada.
+- Revisión de la configuración del motor SQLAlchemy, la fábrica de sesiones y el ciclo de vida de las sesiones por petición.
+- Comprobación de la sincronización entre modelos y esquema de base de datos mediante `alembic check`.
+- Ejecución satisfactoria de la suite completa del backend: 36 pruebas superadas.
+
+### Estado al finalizar la sesión
+
+- Fase 1 — Preparación del entorno: completada.
+- Fase 2 — Base de datos y persistencia: estructura de datos, relaciones, migraciones y configuración de sesiones revisadas y verificadas. Persistencia de mensajes, decisiones, contexto y propuestas preparada a nivel de modelos.
+- Fase 3 — Acceso y ciclo de vida de proyectos: completada.
+- Fase 4 — Estructura e interfaz del frontend: landing completada y primera versión visual del workspace implementada. Navegación y acceso integrados.
+- Fase 5 — Agente IA y planificación: pendiente de implementación.
+
+### Próximo paso
+
+Comenzar la implementación de la capa de servicios y la lógica de negocio que conectará la persistencia con el futuro agente IA basado en Pydantic AI y Gemini.
+
+### Commits realizados
+
+Pendientes de registrar.
+
 *Este documento recoge los principales hitos del camino de desarrollo, no cada cambio o tarea individual.*

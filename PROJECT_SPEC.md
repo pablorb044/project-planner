@@ -1,791 +1,480 @@
-PROJECT PLANNER
+# PROJECT PLANNER
 
-Especificación del proyecto — PROJECT_SPEC.md
+# Especificación del proyecto — PROJECT_SPEC.md
 
-Versión: 0.1
-Estado: Planificación conceptual completada
-Última actualización: 17/11/2026
+**Versión:** 0.2  
+**Estado:** Desarrollo en curso  
+**Última actualización:** 30/11/2026
 
-1. Visión general
+---
 
-1.1. Descripción
+## 1. Visión general
 
-PROJECT PLANNER es una aplicación web que permite a los usuarios transformar una idea de software en un proyecto definido, analizado y planificado mediante la colaboración con un agente de inteligencia artificial.
+### 1.1. Descripción
 
-El usuario aporta su idea y trabaja junto al agente mediante una conversación. El agente le ayuda a desarrollar progresivamente los distintos aspectos del proyecto, identificar problemas, evaluar alternativas y tomar decisiones fundamentadas.
+PROJECT PLANNER es una aplicación web que permite transformar una idea de software en un proyecto definido, analizado y planificado mediante la colaboración con un agente de inteligencia artificial.
 
-La información obtenida durante las conversaciones se organiza en una estructura de planificación persistente que el usuario puede consultar y modificar con autorización.
+El usuario trabaja con el agente mediante una conversación. Este le ayuda a desarrollar los distintos aspectos del proyecto, identificar problemas, evaluar alternativas y tomar decisiones fundamentadas.
 
-PROJECT PLANNER no pretende sustituir el criterio del usuario ni tomar decisiones autónomas. Su objetivo es actuar como un asesor técnico que facilite el proceso de planificación.
+La información se organiza en una planificación estructurada y persistente que constituye la referencia principal del proyecto.
 
-1.2. Problema que aborda
+PROJECT PLANNER es una herramienta de asesoramiento: el agente no sustituye el criterio del usuario ni toma decisiones autónomas.
 
-Planificar un proyecto de software requiere considerar numerosos aspectos: definición del problema, viabilidad, recursos, tecnologías, arquitectura, alcance y organización del desarrollo.
+### 1.2. Problema y solución
 
-Una persona puede tener una idea clara de lo que quiere construir, pero desconocer buena parte de las decisiones necesarias para convertirla en un proyecto viable.
+Planificar un proyecto de software requiere definir el problema, evaluar su viabilidad, elegir tecnologías, diseñar una arquitectura, establecer el alcance y organizar el desarrollo.
 
-Las herramientas conversacionales genéricas permiten obtener asesoramiento, pero no necesariamente mantienen una planificación estructurada y persistente que facilite su consulta y evolución.
+Las herramientas conversacionales genéricas pueden proporcionar asesoramiento, pero no necesariamente mantienen una planificación organizada y persistente.
 
-PROJECT PLANNER busca combinar las ventajas de la conversación con IA con una estructura de planificación organizada.
+PROJECT PLANNER combina la conversación con IA y una estructura de planificación que permite consultar, desarrollar y modificar progresivamente un proyecto.
 
-1.3. Solución propuesta
+### 1.3. Usuarios potenciales
 
-Una aplicación web con dos áreas principales de interacción:
+Está orientado a personas que tienen una idea de software y necesitan ayuda para convertirla en un proyecto viable:
 
-Panel de planificación: muestra las cinco secciones del proyecto y su información estructurada.
+- Desarrolladores principiantes e independientes.
+- Estudiantes de informática.
+- Personas que desarrollan proyectos personales.
+- Pequeños equipos que necesitan estructurar una idea.
 
-Panel del agente IA: permite conversar con el agente, recibir asesoramiento, resolver dudas y preparar modificaciones.
+No se limita a proyectos comerciales ni exige conocimientos técnicos avanzados.
 
-El usuario construye su planificación progresivamente mediante la conversación y la revisión de la información estructurada.
+### 1.4. Objetivos y principios
 
-1.4. Usuarios potenciales
+- Facilitar la definición y planificación de proyectos de software.
+- Ofrecer asesoramiento técnico mediante IA.
+- Identificar riesgos, contradicciones y carencias.
+- Mantener una planificación estructurada y persistente.
+- Conservar el contexto entre sesiones.
+- Permitir que el usuario controle todas las decisiones.
+- Evitar información inventada y distinguir hechos de estimaciones.
+- Mantener una aplicación sencilla, segura y sin complejidad innecesaria.
 
-La aplicación está orientada principalmente a personas que tienen una idea de proyecto de software y necesitan ayuda para definirla y planificarla.
+---
 
-Puede resultar útil para:
+## 2. Viabilidad
 
-Desarrolladores principiantes.
+### 2.1. Recursos y presupuesto
 
-Desarrolladores independientes.
+Proyecto desarrollado individualmente, utilizando:
 
-Estudiantes de informática.
+- Ordenador personal para desarrollo y pruebas.
+- GitHub para control de versiones.
+- Servicios gratuitos para despliegue y persistencia.
+- API de un proveedor de modelos de lenguaje.
 
-Personas que quieren desarrollar un proyecto personal.
+**Presupuesto objetivo: 0 €.**
 
-Pequeños equipos que necesitan estructurar una idea antes de comenzar.
+El MVP deberá funcionar con tecnologías y servicios gratuitos. La integración de IA estará condicionada por las cuotas y limitaciones del proveedor, sin depender de servicios de pago.
 
-No se limita a proyectos comerciales ni exige que el usuario tenga conocimientos técnicos avanzados.
+### 2.2. Estimación temporal
 
-1.5. Objetivos
+- MVP: 200–250 horas.
+- Mejoras y pulido opcionales: 30–50 horas adicionales.
 
-Facilitar la definición y planificación de proyectos de software.
+Son estimaciones orientativas, no compromisos obligatorios. El desarrollo priorizará la calidad del núcleo funcional.
 
-Ofrecer asesoramiento técnico mediante IA.
+### 2.3. Viabilidad técnica y riesgos
 
-Detectar riesgos, contradicciones y carencias durante la planificación.
+El proyecto utiliza tecnologías adecuadas para una aplicación web con persistencia e integración de IA.
 
-Organizar la información en una estructura persistente.
+Los principales retos técnicos son:
 
-Mantener el contexto entre diferentes sesiones.
+- Gestión del contexto y las conversaciones.
+- Recuperación de información relevante.
+- Generación de respuestas estructuradas.
+- Aplicación controlada de modificaciones.
+- Gestión de errores y límites del proveedor.
+- Protección del acceso mediante claves privadas.
 
-Permitir que el usuario conserve el control de las decisiones.
+También se tendrán en cuenta las posibles limitaciones de las cuotas gratuitas, la disponibilidad del hosting, los errores del modelo y las condiciones de tratamiento de datos del proveedor de IA.
 
-Facilitar la consulta y exportación de la planificación.
+El agente deberá reconocer la incertidumbre y comunicar sus limitaciones cuando no disponga de información suficiente.
 
-1.6. Principios fundamentales
+---
 
-El usuario conserva el control sobre el proyecto.
+## 3. Diseño técnico
 
-El agente asesora, no decide autónomamente.
+### 3.1. Stack tecnológico
 
-La planificación estructurada es la fuente de verdad del proyecto.
+| Componente | Tecnología |
+|---|---|
+| Frontend | React, TypeScript y Vite |
+| Estilos | Tailwind CSS |
+| Backend | Python y FastAPI |
+| Base de datos | PostgreSQL |
+| ORM | SQLAlchemy |
+| Migraciones | Alembic |
+| Proveedor de IA | Gemini API |
+| Framework de agentes | Pydantic AI |
+| Testing backend | Pytest |
+| Testing frontend | Vitest |
+| Despliegue | Render y Neon |
+| CI/CD | GitHub Actions |
 
-La conversación debe tener en cuenta la información existente.
+Las dependencias y versiones concretas se mantienen en los archivos de configuración del proyecto.
 
-No se debe inventar información para completar apartados.
+### 3.2. Arquitectura
 
-Las estimaciones deben distinguirse de los hechos conocidos.
+La aplicación seguirá una arquitectura cliente-servidor, sin microservicios.
 
-La interfaz debe reducir al mínimo las barreras de entrada.
+**Frontend**
+- Interfaz y navegación.
+- Conversación con el agente.
+- Consulta de la planificación.
+- Visualización y autorización de propuestas.
+- Exportación de documentos.
 
-La aplicación debe evitar funcionalidades innecesarias y complejidad prematura.
+**Backend**
+- API y lógica de negocio.
+- Gestión de proyectos y acceso.
+- Persistencia de planificación y conversaciones.
+- Gestión del contexto.
+- Orquestación del agente.
+- Validación y aplicación de modificaciones.
+- Integración con Gemini.
 
-2. Estudio de viabilidad
+**Base de datos**
+- Proyectos y sus secciones.
+- Mensajes.
+- Decisiones.
+- Resúmenes contextuales.
+- Propuestas de modificación.
 
-2.1. Recursos disponibles
+El backend será responsable de validar las operaciones y garantizar la integridad de los datos.
 
-Proyecto desarrollado individualmente.
+### 3.3. Base de datos y persistencia
 
-Los recursos principales son:
+PostgreSQL será el sistema principal de almacenamiento. SQLAlchemy gestionará el acceso a los datos y Alembic las migraciones.
 
-Tiempo de desarrollo propio.
+El modelo de datos contempla seis entidades principales:
 
-Ordenador personal para desarrollo y pruebas.
+- `Project`: proyecto y credenciales de acceso.
+- `ProjectSection`: las cinco secciones de planificación.
+- `Message`: historial de conversación asociado a un proyecto y una sección.
+- `ProjectDecision`: decisiones aprobadas y su estado.
+- `ContextSummary`: resumen contextual compartido del proyecto.
+- `ChangeProposal`: propuestas de modificación y su estado.
 
-GitHub para control de versiones.
+Los datos de cada proyecto deberán mantenerse aislados. Las relaciones y restricciones de la base de datos garantizarán la integridad entre proyectos, secciones y registros asociados.
 
-Servicios gratuitos para despliegue y persistencia.
+La planificación estructurada será la fuente de verdad del proyecto. El historial y el resumen contextual complementarán esa información.
 
-API gratuita de un proveedor de modelos de lenguaje.
+### 3.4. Infraestructura y desarrollo
 
-2.2. Presupuesto
+- Git y GitHub para control de versiones.
+- GitHub Actions para integración continua.
+- Docker para el entorno local cuando resulte necesario.
+- Neon para PostgreSQL en producción.
+- Render para el despliegue de frontend y backend.
 
-Presupuesto inicial: 0 €.
+La persistencia no dependerá del sistema de archivos local del servidor.
 
-El desarrollo debe realizarse utilizando tecnologías, librerías y servicios gratuitos.
+### 3.5. Integraciones externas
 
-La integración de IA dependerá de las cuotas gratuitas disponibles. No se presupone disponibilidad ilimitada de consultas ni de tokens.
+La única integración externa de IA prevista para el MVP será Gemini API, mediante Pydantic AI desde el backend.
 
-Si un proveedor modifica sus condiciones o impone restricciones, la aplicación deberá adaptarse a ellas sin incorporar servicios de pago como requisito del MVP.
+Quedan fuera del alcance inicial:
+- Búsqueda web externa.
+- Acceso a repositorios.
+- Otros proveedores de IA en paralelo.
+- Servicios externos de almacenamiento de archivos.
 
-2.3. Viabilidad técnica
+---
 
-El proyecto utilizará tecnologías conocidas y herramientas adecuadas para desarrollar una aplicación web con persistencia e integración de IA.
+## 4. Definición del producto
 
-La integración del agente constituye uno de los principales retos técnicos, especialmente en:
+### 4.1. Estructura de planificación
 
-Gestión del contexto.
+La planificación se organiza en cinco secciones:
 
-Persistencia de conversaciones.
+1. **Project Definition:** definición del problema, objetivos y características generales.
+2. **Feasibility:** evaluación de viabilidad, recursos, limitaciones y riesgos.
+3. **Technical Design:** tecnologías, arquitectura y decisiones técnicas.
+4. **Scope & MVP:** alcance funcional, prioridades y exclusiones.
+5. **Roadmap:** fases, tareas, dependencias y planificación temporal.
 
-Recuperación de información relevante.
+Las secciones tendrán información estructurada propia y conversaciones independientes.
 
-Generación de respuestas estructuradas.
+La definición del proyecto servirá de base para desarrollar las secciones de viabilidad, diseño técnico y alcance. El roadmap se recomienda cuando las demás áreas estén suficientemente desarrolladas.
 
-Aplicación controlada de modificaciones.
+El registro de decisiones será transversal y conservará las decisiones aprobadas, su justificación y su evolución.
 
-Gestión de errores y límites del proveedor.
+### 4.2. Experiencia de usuario
 
-2.4. Viabilidad temporal
+La aplicación tendrá dos áreas principales:
 
-Objetivo inicial para el MVP:
+**Navegación y planificación**
+- Sidebar con acceso a las cinco secciones.
+- Identificación de la sección activa y su estado.
+- Acceso a la información estructurada del proyecto.
 
-Entre 200 y 250 horas de desarrollo.
+**Área de trabajo**
+- La conversación con el agente será el elemento central de la experiencia.
+- El usuario podrá plantear preguntas, aportar información y revisar recomendaciones.
+- La planificación y las propuestas se consultarán dentro del flujo de trabajo.
 
-Entre 30 y 50 horas adicionales, opcionales, para mejoras y pulido.
+La interfaz utilizará una identidad visual inspirada en la cartografía y las expediciones científicas históricas, con una estética sobria y profesional.
 
-Estas cifras son estimaciones de planificación, no requisitos obligatorios.
+### 4.3. Funcionalidades del MVP
 
-Si el producto alcanza un estado funcional y satisfactorio antes de consumir todas las horas previstas, podrá considerarse terminado.
+- Crear y recuperar proyectos mediante una clave privada.
+- Acceder sin registro ni cuentas tradicionales.
+- Conversar con un agente técnico.
+- Consultar y desarrollar las cinco secciones.
+- Mantener conversaciones e información contextual entre sesiones.
+- Registrar decisiones aprobadas.
+- Proponer modificaciones y solicitar autorización.
+- Eliminar proyectos y sus datos asociados.
+- Desplegar la aplicación públicamente.
+- Disponer de pruebas automatizadas para las funcionalidades principales.
 
-2.5. Dificultad y complejidad
+La exportación PDF es deseable, pero no bloqueará la finalización del MVP. La exportación JSON queda como ampliación secundaria.
 
-Los principales retos se concentran en:
+### 4.4. Exclusiones del MVP
 
-Desarrollo de un backend con Python y FastAPI.
+- Registro, login y gestión de cuentas.
+- Colaboración entre usuarios.
+- Edición simultánea.
+- Aplicaciones móviles nativas.
+- Generación o ejecución automática de código.
+- Acceso a repositorios locales o GitHub.
+- Navegación autónoma y búsqueda externa.
+- Arquitectura multiagente.
+- Importación de proyectos.
+- Notificaciones por correo.
+- Monetización y suscripciones.
+- Analíticas avanzadas.
 
-Integración de un modelo de lenguaje.
+Estas capacidades podrán reconsiderarse en futuras versiones.
 
-Construcción del agente con Pydantic AI.
+---
 
-Gestión del contexto y persistencia.
+## 5. Funcionamiento del agente IA
 
-Diseño de una planificación estructurada y flexible.
+### 5.1. Comportamiento
 
-Seguridad del acceso mediante claves privadas.
+PROJECT PLANNER utilizará un único agente de IA que actuará como asesor técnico.
 
-El desarrollo se realizará progresivamente, evitando introducir infraestructura o abstracciones que no estén justificadas por necesidades reales.
+Deberá:
 
-2.6. Riesgos y limitaciones
+- Hacer preguntas cuando falte información.
+- Adaptar sus respuestas al contexto del proyecto.
+- Detectar riesgos, contradicciones y carencias.
+- Comparar alternativas y justificar recomendaciones.
+- Reconocer incertidumbres y limitaciones.
+- Evitar repetir preguntas cuya respuesta ya esté disponible.
+- No presentar suposiciones como hechos.
+- No modificar la planificación por iniciativa propia.
 
-Las cuotas gratuitas de IA pueden limitar el uso.
+### 5.2. Herramientas
 
-Las respuestas del modelo pueden contener errores o información desactualizada.
+Se prevén inicialmente dos herramientas:
 
-El modelo puede tener limitaciones de razonamiento y contexto.
+**`get_project_information`**
 
-Los servicios gratuitos de hosting pueden tener restricciones de rendimiento o disponibilidad.
+Permite consultar información estructurada del proyecto, incluyendo secciones, decisiones, requisitos y restricciones.
 
-La pérdida de la clave privada impedirá recuperar el acceso al proyecto.
-
-La información enviada al proveedor de IA estará sujeta a las condiciones y políticas de dicho proveedor.
-
-El agente deberá reconocer sus limitaciones y comunicar la incertidumbre cuando no disponga de información suficiente.
-
-3. Diseño técnico
-
-3.1. Stack tecnológico
-
-Componente
-
-Tecnología
-
-Frontend
-
-React + TypeScript + Vite
-
-Backend
-
-Python + FastAPI
-
-Base de datos
-
-PostgreSQL
-
-Hosting de base de datos
-
-Neon
-
-ORM
-
-SQLAlchemy
-
-Migraciones
-
-Alembic
-
-Proveedor de IA
-
-Gemini API
-
-Framework de agentes
-
-Pydantic AI
-
-Testing backend
-
-Pytest
-
-Testing frontend
-
-Vitest
-
-Despliegue
-
-Render + Neon
-
-CI/CD
-
-GitHub Actions
-
-Las dependencias concretas y las versiones se determinarán durante la implementación.
-
-3.2. Arquitectura del sistema
-
-La aplicación seguirá una arquitectura cliente-servidor.
-
-Frontend:
-
-Interfaz de usuario.
-
-Conversación con el agente.
-
-Visualización de la planificación.
-
-Gestión de propuestas y confirmaciones.
-
-Acceso a las funciones de exportación.
-
-Backend:
-
-API de la aplicación.
-
-Gestión de proyectos y claves privadas.
-
-Persistencia de mensajes y planificación.
-
-Orquestación del agente.
-
-Gestión del contexto.
-
-Validación y aplicación de modificaciones.
-
-Integración con el proveedor de IA.
-
-Base de datos:
-
-Almacenamiento persistente de proyectos.
-
-Historial de conversaciones.
-
-Planificación estructurada.
-
-Resúmenes contextuales.
-
-Propuestas y decisiones relacionadas.
-
-El backend será responsable de controlar las operaciones y validar las modificaciones realizadas sobre los datos.
-
-No se utilizará una arquitectura de microservicios.
-
-3.3. Base de datos y almacenamiento
-
-PostgreSQL será el sistema principal de persistencia.
-
-SQLAlchemy se utilizará para interactuar con la base de datos y Alembic para gestionar las migraciones.
-
-La información de cada proyecto deberá mantenerse separada de la correspondiente a otros proyectos.
-
-La estructura de datos deberá permitir almacenar:
-
-Información general del proyecto.
-
-Las cinco secciones de planificación.
-
-Mensajes de conversación.
-
-Resúmenes contextuales.
-
-Decisiones aprobadas.
-
-Propuestas de modificación.
-
-Información necesaria para gestionar el acceso.
-
-El modelo de datos definitivo se diseñará durante la implementación.
-
-3.4. Infraestructura y despliegue
-
-Frontend y backend desplegados en Render.
-
-PostgreSQL alojado en Neon.
-
-Repositorio y control de versiones en GitHub.
-
-Integración continua mediante GitHub Actions.
-
-La persistencia no dependerá del sistema de archivos local del servidor de aplicación.
-
-Se utilizará PostgreSQL para conservar los datos entre reinicios y despliegues.
-
-3.5. Integraciones y servicios externos
-
-La única integración externa de IA prevista para el MVP será Gemini API.
-
-La comunicación con el proveedor se realizará desde el backend mediante Pydantic AI.
-
-No se incluirán inicialmente:
-
-Servicios externos de búsqueda web.
-
-APIs de pago.
-
-Integraciones con repositorios.
-
-Servicios externos de almacenamiento de archivos.
-
-Otros proveedores de IA en paralelo.
-
-La búsqueda externa queda reservada como posible ampliación futura.
-
-3.6. Herramientas de desarrollo
-
-Git y GitHub para control de versiones.
-
-GitHub Actions para CI/CD.
-
-Pytest para pruebas backend.
-
-Vitest para pruebas frontend.
-
-Docker como herramienta de apoyo para el entorno local cuando resulte necesario.
-
-3.7. Seguridad y protección de datos
-
-La seguridad se tratará como un apartado específico y también se tendrá en cuenta en las decisiones arquitectónicas correspondientes.
-
-Medidas previstas:
-
-Acceso a proyectos
-
-Cada proyecto tendrá una clave privada única.
-
-La clave deberá generarse mediante un mecanismo criptográficamente seguro.
-
-Se almacenará un hash seguro de la clave, nunca su valor original en texto plano.
-
-No se utilizarán identificadores secuenciales como mecanismo de autorización.
-
-La clave no deberá exponerse innecesariamente en registros o respuestas.
-
-La pérdida de la clave implicará la pérdida de acceso al proyecto.
-
-Protección de la aplicación
-
-Validación de entradas.
-
-Protección de credenciales y secretos.
-
-Comunicaciones HTTPS en producción.
-
-Control de acceso a los datos.
-
-Protección frente a ataques habituales.
-
-Gestión segura de las API keys del proveedor de IA.
-
-Privacidad
-
-Los datos de proyectos diferentes deberán estar aislados.
-
-El usuario podrá eliminar su proyecto y sus datos asociados.
-
-No se prometerá la eliminación de información que ya haya sido procesada por el proveedor externo de IA.
-
-Las medidas concretas y sus mecanismos de implementación se detallarán durante el desarrollo.
-
-4. Definición del alcance
-
-4.1. Funcionalidades principales
-
-Funcionalidad
-
-Descripción
-
-Gestión de proyectos
-
-Crear proyectos y recuperarlos mediante claves privadas.
-
-Agente IA conversacional
-
-Conversar con el agente para definir y planificar proyectos.
-
-Planificación estructurada
-
-Consultar y completar las cinco secciones.
-
-Gestión de decisiones
-
-Conservar las decisiones aprobadas y sus justificaciones.
-
-Propuestas de cambios
-
-Presentar modificaciones y solicitar autorización antes de aplicarlas.
-
-Contexto persistente
-
-Conservar información relevante entre sesiones.
-
-Exportación
-
-Generar documentos descargables de la planificación.
-
-Eliminación
-
-Eliminar proyectos y datos asociados.
-
-4.2. Alcance del MVP
-
-El MVP debe proporcionar una experiencia funcional de planificación colaborativa.
-
-Incluirá como capacidades fundamentales:
-
-Creación y recuperación de proyectos.
-
-Acceso sin cuentas tradicionales.
-
-Agente IA conversacional.
-
-Consulta de información estructurada.
-
-Construcción de las cinco secciones.
-
-Persistencia de conversaciones y contexto.
-
-Propuestas de modificación con autorización explícita.
-
-Eliminación de proyectos.
-
-Despliegue funcional.
-
-Pruebas automatizadas de las funcionalidades principales.
-
-La exportación PDF es un objetivo deseable para el MVP, pero no debe bloquear su finalización.
-
-La exportación JSON queda como ampliación secundaria.
-
-4.3. Priorización
-
-Imprescindible
-
-Gestión del proyecto.
-
-Agente IA conversacional.
-
-Planificación estructurada.
-
-Contexto persistente.
-
-Eliminación de proyectos.
-
-Prescindible o simplificable
-
-Gestión de decisiones independiente.
-
-Sistema avanzado de propuestas.
-
-Exportación PDF y JSON.
-
-Las capacidades de proponer y aprobar modificaciones sí estarán presentes, aunque su implementación inicial será sencilla.
-
-4.4. Exclusiones y límites
-
-Quedan fuera del MVP:
-
-Registro y login tradicional.
-
-Gestión de cuentas y perfiles.
-
-Límite de proyectos por usuario.
-
-Colaboración entre usuarios.
-
-Edición simultánea.
-
-Aplicaciones móviles nativas.
-
-Generación o ejecución automática de código.
-
-Acceso a repositorios locales o GitHub.
-
-Navegación autónoma.
-
-Búsqueda externa de información.
-
-Arquitectura multiagente.
-
-Importación de proyectos desde PDF o JSON.
-
-Notificaciones por correo.
-
-Monetización y suscripciones.
-
-Analíticas avanzadas.
-
-Estas exclusiones podrán reconsiderarse en futuras ampliaciones, pero no forman parte del compromiso actual.
-
-4.5. Criterios de aceptación
-
-Los criterios actuales sirven como referencia revisable para valorar la finalización del MVP.
-
-El usuario puede crear un proyecto y recuperar su acceso mediante la clave privada.
-
-Puede conversar con el agente y recibir asesoramiento coherente con el proyecto.
-
-El agente puede consultar la planificación existente y utilizarla en sus respuestas.
-
-Las cinco secciones pueden construirse, consultarse y actualizarse correctamente.
-
-El agente no puede modificar la planificación sin autorización explícita.
-
-El contexto relevante se conserva entre sesiones.
-
-La aplicación puede generar una exportación PDF si el alcance y el tiempo lo permiten.
-
-El usuario puede eliminar su proyecto y los datos asociados.
-
-La aplicación está desplegada y es accesible.
-
-Las funcionalidades principales cuentan con pruebas automatizadas.
-
-La exportación JSON no es un requisito del MVP actual.
-
-Los criterios podrán modificarse durante el desarrollo si aparecen motivos técnicos o de alcance que lo justifiquen.
-
-5. Roadmap de desarrollo
-
-El roadmap detallado se elaborará después de consolidar esta especificación.
-
-Deberá transformar las decisiones anteriores en:
-
-Fases de implementación.
-
-Tareas concretas.
-
-Dependencias entre tareas.
-
-Prioridades.
-
-Objetivos verificables.
-
-Estimaciones de tiempo.
-
-El roadmap será una guía de desarrollo y podrá actualizarse según avance la implementación.
-
-6. Modelo de funcionamiento del agente
-
-6.1. Comportamiento general
-
-PROJECT PLANNER utilizará un único agente de IA.
-
-El agente debe comportarse como un asesor técnico que colabora con el usuario en la planificación del proyecto.
-
-Debe:
-
-Hacer preguntas cuando falte información.
-
-Adaptar sus recomendaciones al contexto del proyecto.
-
-Identificar riesgos y contradicciones.
-
-Comparar alternativas.
-
-Justificar sus recomendaciones.
-
-Reconocer incertidumbres y limitaciones.
-
-Evitar repetir preguntas cuya respuesta ya esté disponible.
-
-No completar información mediante suposiciones presentadas como hechos.
-
-No deberá modificar la planificación estructurada por iniciativa propia.
-
-6.2. Herramientas del agente
-
-Se prevén inicialmente las siguientes herramientas:
-
-get_project_information
-
-Permite consultar la información estructurada del proyecto, incluyendo secciones, decisiones, requisitos y restricciones.
-
-create_change_proposal
+**`create_change_proposal`**
 
 Permite preparar una propuesta estructurada de modificación sin aplicarla directamente.
 
-La herramienta de búsqueda externa no forma parte del MVP.
+No se permitirá al agente acceder autónomamente a Internet, repositorios, archivos locales ni ejecutar código.
 
-6.3. Aplicación de propuestas
+### 5.3. Propuestas y autorización
 
-El proceso será:
+El proceso de modificación será:
 
-El agente identifica una mejora o modificación.
+1. El agente identifica una posible mejora o cambio.
+2. Explica qué propone modificar y por qué.
+3. El usuario acepta o rechaza la propuesta.
+4. Si existe una aceptación inequívoca vinculada a esa propuesta concreta, el backend valida y aplica el cambio.
+5. Si se rechaza, la planificación permanece intacta.
 
-Explica al usuario qué propone cambiar y por qué.
+Una respuesta ambigua o un consentimiento que no esté claramente relacionado con la propuesta no autorizarán modificaciones.
 
-El usuario acepta o rechaza la propuesta.
+Las decisiones no serán inmutables: una decisión vigente podrá sustituirse mediante una nueva propuesta aprobada, conservando el registro histórico de la anterior.
 
-Si la acepta explícitamente, el backend valida y aplica los cambios correspondientes.
+### 5.4. Gestión del contexto
 
-Si la rechaza, la planificación permanece intacta.
+El contexto se organizará en tres capas:
 
-La aceptación expresa en la conversación será suficiente para autorizar la modificación. No se requerirá una segunda confirmación redundante.
-
-6.4. Gestión del contexto
-
-La memoria del agente se organizará en tres capas:
-
-Historial completo
+**1. Historial completo**
 
 Todos los mensajes se almacenan en PostgreSQL y pueden recuperarse cuando sea necesario.
 
-Planificación estructurada
+**2. Planificación estructurada**
 
 Contiene el estado actual del proyecto y las decisiones aprobadas. Es la fuente de verdad.
 
-Resumen contextual
+**3. Resumen contextual**
 
 Recoge información relevante de conversaciones anteriores que todavía no está reflejada en la planificación estructurada.
 
-En cada interacción, el backend recuperará la información pertinente, el resumen contextual y una selección de mensajes recientes.
+En cada interacción, el backend combinará la información estructurada pertinente, el resumen contextual y una selección de mensajes recientes de la sección activa.
 
-No se enviará todo el historial al modelo en cada petición.
+No se enviará todo el historial al modelo en cada petición. El resumen se actualizará cuando el volumen de conversación lo justifique.
 
-Los resúmenes se actualizarán periódicamente cuando el volumen de conversación lo justifique.
+La estrategia concreta de selección, actualización y recuperación del contexto se validará mediante pruebas con el agente real.
 
-6.5. Herramientas y autonomía
+---
 
-El agente no tendrá acceso autónomo a Internet ni a repositorios externos.
+## 6. Acceso y ciclo de vida de proyectos
 
-No podrá ejecutar código, modificar archivos del usuario ni realizar acciones externas en su nombre.
+### 6.1. Acceso mediante clave privada
 
-Su capacidad de actuación estará limitada a consultar información y preparar propuestas que el usuario podrá aprobar.
+No existirá un sistema tradicional de cuentas.
 
-7. Ciclo de vida y acceso a proyectos
-
-7.1. Experiencia de acceso
-
-PROJECT PLANNER no utilizará un sistema tradicional de cuentas.
-
-El usuario podrá acceder directamente a la aplicación sin registrarse.
-
-7.2. Creación
+Cada proyecto tendrá una clave privada única que permitirá recuperar su acceso desde cualquier dispositivo.
 
 Al crear un proyecto:
 
-El backend genera una clave privada aleatoria y segura.
+1. El backend genera una clave aleatoria mediante un mecanismo criptográficamente seguro.
+2. Se almacena un hash de la clave, nunca el valor original.
+3. Se muestra la clave al usuario y se advierte de la importancia de conservarla.
+4. La clave permite recuperar el proyecto posteriormente.
 
-Se crea el proyecto asociado a esa clave.
+La pérdida de la clave implica la pérdida de acceso al proyecto. No se contempla un mecanismo de recuperación alternativo.
 
-Se muestra la clave al usuario.
+La clave podrá mantenerse temporalmente en el navegador para facilitar la continuidad de la sesión, pero el acceso no dependerá del navegador original.
 
-Se advierte de la importancia de conservarla.
+### 6.2. Multiplicidad y persistencia
 
-La clave permitirá recuperar el proyecto posteriormente.
+- No habrá un límite de proyectos por usuario.
+- Cada proyecto tendrá su propia clave, planificación, conversaciones y contexto.
+- Los proyectos no tendrán caducidad automática.
+- Los datos permanecerán almacenados hasta que el usuario solicite su eliminación.
 
-7.3. Recuperación
+### 6.3. Eliminación
 
-El usuario podrá introducir su clave desde cualquier dispositivo para recuperar el proyecto y continuar la planificación.
+El usuario podrá eliminar un proyecto y sus datos asociados, incluyendo:
 
-No habrá dependencia de cookies, cuentas o del navegador original.
+- Secciones de planificación.
+- Conversaciones.
+- Resúmenes contextuales.
+- Decisiones.
+- Propuestas.
 
-7.4. Multiplicidad de proyectos
+La implementación tendrá en cuenta las implicaciones de copias de seguridad y registros técnicos, sin prometer la eliminación inmediata de copias históricas ni de datos ya procesados por proveedores externos.
 
-No existirá un límite de proyectos por usuario o navegador.
+---
 
-Cada proyecto será independiente y tendrá su propia clave, historial, planificación y contexto.
+## 7. Seguridad y privacidad
 
-El consumo de IA dependerá de las consultas realizadas, no del número de proyectos almacenados.
+La seguridad se aplicará tanto al acceso como a la gestión de datos.
 
-El almacenamiento se gestionará mediante medidas razonables de control de recursos y eliminación de datos.
+Medidas previstas:
 
-7.5. Persistencia y eliminación
+- Generación criptográficamente segura de claves privadas.
+- Almacenamiento de hashes, nunca de claves originales.
+- Validación de entradas en el backend.
+- Control de acceso a los datos de cada proyecto.
+- Protección frente a intentos repetidos de acceso.
+- Protección de credenciales y secretos.
+- HTTPS en producción.
+- Gestión segura de las claves API del proveedor de IA.
+- Eliminación de los datos asociados al borrar un proyecto.
 
-Los proyectos no tendrán caducidad automática.
+Los datos de proyectos diferentes deberán permanecer aislados.
 
-Los datos permanecerán almacenados hasta que el usuario solicite su eliminación.
+La información enviada a Gemini estará sujeta a las condiciones y políticas del proveedor. No se prometerá eliminar de sus sistemas información que ya haya sido procesada externamente.
 
-Al eliminar un proyecto se eliminarán los datos asociados, incluyendo conversaciones, resúmenes contextuales, propuestas y planificación.
+---
 
-La implementación deberá tener en cuenta también las implicaciones de copias de seguridad y registros técnicos, sin prometer una eliminación inmediata de copias históricas ni de datos ya procesados por proveedores externos.
+## 8. Exportación
 
-8. Exportación de proyectos
-
-8.1. PDF
+### 8.1. PDF
 
 La exportación PDF es una funcionalidad deseable para el MVP.
 
-Su objetivo es generar un documento legible, organizado y presentable que permita al usuario consultar su planificación fuera de la aplicación.
+Generará un documento legible y organizado a partir de la planificación estructurada, incluyendo:
 
-La estructura prevista incluirá:
+- Información general del proyecto.
+- Definición y viabilidad.
+- Diseño técnico.
+- Alcance y MVP.
+- Roadmap.
+- Decisiones relevantes.
 
-Información general del proyecto.
+Su implementación no deberá bloquear la finalización del núcleo funcional.
 
-Estudio de viabilidad.
+### 8.2. JSON
 
-Diseño técnico.
+La exportación JSON queda como ampliación secundaria, orientada a facilitar copias de seguridad e integraciones futuras.
 
-Definición del alcance.
+La importación de proyectos no forma parte del MVP.
 
-Roadmap.
+---
 
-Registro de decisiones.
+## 9. Criterios de aceptación del MVP
 
-Se utilizará una plantilla definida y se generará el documento a partir de los datos estructurados almacenados.
+Consideraremos terminado el MVP cuando:
 
-8.2. JSON
+- El usuario pueda crear y recuperar proyectos mediante su clave privada.
+- Pueda conversar con el agente y recibir asesoramiento coherente con su proyecto.
+- El agente consulte la planificación existente y utilice el contexto relevante.
+- Las cinco secciones puedan desarrollarse, consultarse y actualizarse.
+- Las conversaciones y los datos persistan entre sesiones.
+- Las decisiones aprobadas queden registradas y se conserve su historial.
+- Las modificaciones requieran autorización explícita.
+- El usuario pueda eliminar sus proyectos y los datos asociados.
+- La aplicación esté desplegada y sea accesible.
+- Las funcionalidades principales cuenten con pruebas automatizadas.
 
-La exportación JSON se considera una ampliación secundaria.
+La exportación PDF se intentará incluir si el alcance y el tiempo lo permiten. JSON no es un requisito del MVP.
 
-Su finalidad será proporcionar un respaldo técnico estructurado de la información del proyecto.
+---
 
-Podrá facilitar futuras posibilidades de migración o importación, aunque estas capacidades no forman parte del MVP.
+## 10. Estado actual y documentación del proyecto
 
-9. Restricciones y criterios generales de desarrollo
+A fecha de 30/11/2026:
 
-El desarrollo deberá respetar los siguientes principios:
+**Implementado y verificado**
+- Estructura inicial del frontend y backend.
+- Conexión con PostgreSQL, SQLAlchemy y Alembic.
+- Seis modelos de datos y sus relaciones.
+- Restricciones e integridad de datos en PostgreSQL.
+- Creación, recuperación, autenticación y eliminación de proyectos.
+- Protección frente a intentos repetidos de acceso.
+- Landing y primera versión visual del workspace.
+- Navegación entre las cinco secciones.
+- Integración inicial del frontend con la API de proyectos.
+- Asociación de mensajes con proyectos y secciones.
+- Suite del backend: 36 pruebas superadas.
 
-Mantener el presupuesto en 0 €.
+**Pendiente de desarrollo**
+- Capa de servicios y lógica de negocio.
+- Persistencia funcional de la planificación.
+- Persistencia y recuperación de conversaciones.
+- Gestión del resumen contextual.
+- Integración de Gemini y Pydantic AI.
+- Propuestas y aplicación autorizada de cambios.
+- Integración funcional completa del frontend.
+- Pruebas de integración y despliegue.
 
-Priorizar el funcionamiento del núcleo sobre las funcionalidades accesorias.
+### Documentación complementaria
 
-Evitar complejidad innecesaria.
+- `PROJECT_SPEC.md`: visión, alcance, arquitectura y decisiones fundamentales del producto.
+- `ROADMAP.md`: fases, tareas, estimaciones y progreso de implementación.
+- `PROJECT_LOG.md`: registro cronológico de las sesiones y los hitos alcanzados.
 
-No implementar soluciones para problemas hipotéticos de escalabilidad.
+Esta especificación es la referencia principal para conocer qué es PROJECT PLANNER y qué decisiones definen su diseño.
 
-Mantener una separación clara entre frontend, backend y persistencia.
+Las decisiones importantes que modifiquen el comportamiento, alcance o arquitectura deberán reflejarse en una nueva versión del documento.
 
-Validar las modificaciones antes de aplicarlas.
+---
 
-Mantener los datos persistentes en PostgreSQL.
+## 11. Criterios generales de desarrollo
 
-Controlar el consumo de tokens y las cuotas del proveedor de IA.
+- Mantener el presupuesto objetivo de 0 €.
+- Priorizar el núcleo funcional sobre las características accesorias.
+- Evitar complejidad innecesaria y soluciones para problemas hipotéticos.
+- Mantener una separación clara entre frontend, backend y persistencia.
+- Garantizar la integridad de los datos.
+- Validar las modificaciones antes de aplicarlas.
+- Controlar el consumo de tokens y las cuotas del proveedor de IA.
+- Gestionar correctamente errores y límites externos.
+- Proteger las claves y los datos de los proyectos.
+- Mantener pruebas automatizadas de las funcionalidades importantes.
 
-Gestionar adecuadamente errores y límites externos.
-
-Priorizar la seguridad de las claves y los datos.
-
-Mantener pruebas automatizadas de las funcionalidades importantes.
-
-El objetivo no es construir una plataforma empresarial ni un producto comercial escalable, sino una aplicación funcional, coherente, segura y técnicamente bien construida.
-
-10. Estado del documento
-
-Esta especificación recoge las decisiones conceptuales y técnicas aprobadas hasta el 17 de noviembre de 2026.
-
-No pretende anticipar todos los detalles de implementación.
-
-Las decisiones que todavía no se han concretado deberán resolverse durante el diseño técnico detallado y el desarrollo.
-
-Cualquier cambio importante en el comportamiento, alcance o arquitectura del producto deberá reflejarse en una nueva versión de este documento.
-
-PROJECT_SPEC.md es la referencia principal para conocer qué es PROJECT PLANNER y qué decisiones definen su diseño.
+El objetivo no es construir una plataforma empresarial, sino una aplicación funcional, coherente, segura y técnicamente bien construida que demuestre conocimientos de desarrollo web, backend con Python e integración de agentes de IA.
