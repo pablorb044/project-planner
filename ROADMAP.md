@@ -73,14 +73,14 @@
 
 **Estimación: 20–25 horas**
 
-- Organizar la capa de servicios y la lógica de negocio del backend.
-- Implementar la consulta de información de las cinco secciones.
-- Implementar la actualización de la información estructurada.
-- Persistir y recuperar los datos de cada apartado.
-- Implementar la gestión del registro de decisiones.
-- Preparar las validaciones de los datos de planificación.
-- Garantizar la integridad de las operaciones entre proyectos y secciones.
-- Comprobar la persistencia y recuperación mediante tests.
+- Organizar la capa de servicios y la lógica de negocio del backend. x
+- Implementar la consulta de información de las cinco secciones. x
+- Implementar la actualización de la información estructurada. x
+- Persistir y recuperar los datos de cada apartado. x
+- Implementar la gestión del registro de decisiones. x
+- Preparar las validaciones de los datos de planificación. x
+- Garantizar la integridad de las operaciones entre proyectos y secciones. x
+- Comprobar la persistencia y recuperación mediante tests. x
 
 **Resultado:** backend capaz de gestionar la planificación estructurada de los proyectos sin depender de la IA.
 

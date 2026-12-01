@@ -228,4 +228,38 @@ Comenzar la implementación de la capa de servicios y la lógica de negocio que 
 
 Pendientes de registrar.
 
+---
+
+## Sesión 8 — 01/12/2026
+
+### Hitos alcanzados
+
+- Creación de los schemas Pydantic para validar la información estructurada de las cinco secciones de planificación.
+- Definición y validación de las estructuras del roadmap, incluyendo fases, tareas, hitos y estados.
+- Organización de la capa de servicios del backend mediante módulos independientes.
+- Implementación del servicio de planificación (`planning.py`), con operaciones para consultar las cinco secciones, recuperar toda la planificación y actualizar su contenido mediante validación y combinación de cambios.
+- Implementación del servicio de decisiones (`decisions.py`), incluyendo consulta, creación y sustitución de decisiones, conservando el historial de las anteriores.
+- Implementación del servicio de contexto (`context.py`), con operaciones para recuperar y guardar el resumen contextual compartido.
+- Mantenimiento de la gestión transaccional fuera de los servicios, dejando el control de las operaciones y los commits a la capa que las coordine.
+- Incorporación de tests específicos para los servicios de planificación, decisiones y contexto.
+- Verificación de la integridad de las operaciones entre proyectos y secciones.
+- Ejecución satisfactoria de la suite completa del backend: 97 pruebas superadas.
+
+### Estado al finalizar la sesión
+
+- Fase 1 — Preparación del entorno: completada.
+- Fase 2 — Base de datos y persistencia: completada. Estructura de datos y relaciones preparadas para las funcionalidades de la aplicación.
+- Fase 3 — Acceso y ciclo de vida de proyectos: completada.
+- Fase 4 — Estructura e interfaz del frontend: landing completada y primera versión visual del workspace implementada. Pendiente completar su integración funcional.
+- Fase 5 — Servicios y planificación estructurada: completada.
+- Fase 6 — Historial y gestión del contexto: iniciada parcialmente. Se ha adelantado el servicio básico de gestión del resumen contextual, pero queda pendiente la gestión de conversaciones y la construcción del contexto combinado.
+
+### Próximo paso
+
+Continuar con la Fase 6, comenzando por el servicio de mensajes y las operaciones para guardar y recuperar conversaciones por proyecto y sección.
+
+### Commits realizados
+
+Pendientes de registrar.
+
 *Este documento recoge los principales hitos del camino de desarrollo, no cada cambio o tarea individual.*
