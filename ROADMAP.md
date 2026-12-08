@@ -84,26 +84,28 @@
 
 **Resultado:** backend capaz de gestionar la planificación estructurada de los proyectos sin depender de la IA.
 
+
 ## Fase 6 — Historial y gestión del contexto
 
 **Estimación: 18–22 horas**
 
-- Implementar la persistencia de mensajes por proyecto y sección.
-- Crear las operaciones para guardar y recuperar conversaciones.
-- Recuperar el historial correspondiente a cada sección.
-- Implementar la gestión del resumen contextual compartido.
-- Preparar la actualización del resumen a partir de la conversación.
-- Combinar información estructurada, resumen contextual y mensajes recientes.
-- Evitar enviar todo el historial al modelo en cada petición.
-- Comprobar la continuidad de las conversaciones entre sesiones.
+- Implementar la persistencia de mensajes por proyecto y sección. x
+- Crear las operaciones para guardar y recuperar conversaciones. x
+- Recuperar el historial correspondiente a cada sección. x
+- Implementar la gestión del resumen contextual compartido. x
+- Preparar la actualización del resumen a partir de la conversación. (Pendiente de Fase 7)
+- Combinar información estructurada, resumen contextual y mensajes recientes. x
+- Evitar enviar todo el historial al modelo en cada petición. x
+- Comprobar la continuidad de las conversaciones entre sesiones. (Pendiente de integración)
 
-**Resultado:** sistema de conversaciones persistentes y gestión de contexto preparado para alimentar al agente IA.
+**Resultado:** sistema de conversaciones persistentes y gestión de contexto preparado para alimentar al agente IA. Pendiente integrar la actualización inteligente del resumen y verificar la continuidad del flujo completo de conversación.
+
 
 ## Fase 7 — Integración del agente IA
 
 **Estimación: 28–34 horas**
 
-- Configurar Gemini API.
+- Configurar Gemini API. x
 - Integrar Pydantic AI.
 - Diseñar las instrucciones principales del agente.
 - Implementar el flujo de conversación.

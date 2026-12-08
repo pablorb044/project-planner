@@ -262,4 +262,49 @@ Continuar con la Fase 6, comenzando por el servicio de mensajes y las operacione
 
 Pendientes de registrar.
 
+
+## Sesión 9 — 08/12/2026
+
+### Hitos alcanzados
+
+- Implementación del servicio de mensajes (`messages.py`), con operaciones para guardar mensajes y recuperar el historial de conversaciones por proyecto y sección.
+- Validación de los roles de los mensajes y comprobación de la pertenencia de las secciones al proyecto correspondiente.
+- Ampliación del servicio de contexto (`context.py`) con la función `build_agent_context()`, encargada de construir el contexto combinado que recibirá el futuro agente.
+- Definición del contexto estructurado siguiendo el orden de planificación: Project Definition, Feasibility, Technical Design, Scope & MVP y Roadmap. Cada sección recibe la información estructurada disponible hasta su posición en el flujo.
+- Incorporación del resumen contextual compartido del proyecto al contexto del agente.
+- Incorporación de los últimos 20 mensajes de la conversación correspondiente a la sección activa.
+- Optimización de la recuperación de mensajes para que PostgreSQL devuelva directamente los más recientes, manteniendo el orden cronológico.
+- Ampliación de los tests de contexto y mensajes para verificar los límites, el orden, la separación entre proyectos y secciones y los casos de error.
+- Ejecución satisfactoria de la suite completa del backend: **118 pruebas superadas**.
+- Inicio de la Fase 7: incorporación de `pydantic-ai-slim[google]` y `pydantic-settings` como dependencias del backend.
+- Creación de `config.py` para centralizar la configuración del proyecto y cargar las variables de entorno desde el `.env` situado en la raíz.
+- Adaptación de `database.py` para utilizar la configuración centralizada mediante `pydantic-settings`.
+- Configuración de `GEMINI_API_KEY` en el entorno local, manteniendo la clave fuera del repositorio.
+- Comprobación de que Pydantic AI puede comunicarse correctamente con la API de Gemini mediante una petición real.
+- Prueba inicial de `gemini-3.8-flash`, que devolvió errores `503 UNAVAILABLE` de forma persistente durante las pruebas.
+- Selección de `gemini-3.5-flash-lite` como modelo de desarrollo tras comprobar que responde correctamente.
+- Verificación de los límites gratuitos disponibles en Google AI Studio para ambos modelos. Se mantiene el uso exclusivo del nivel gratuito, sin habilitar facturación.
+- Nueva ejecución satisfactoria de la suite completa del backend tras los cambios de configuración: **118 pruebas superadas**.
+
+### Estado al finalizar la sesión
+
+- Fase 1 — Preparación del entorno: completada.
+- Fase 2 — Base de datos y persistencia: completada.
+- Fase 3 — Acceso y ciclo de vida de proyectos: completada.
+- Fase 4 — Estructura e interfaz del frontend: landing completada y primera versión visual del workspace implementada. Pendiente completar su integración funcional.
+- Fase 5 — Servicios y planificación estructurada: completada.
+- Fase 6 — Historial y gestión del contexto: implementada parcialmente. Persistencia y recuperación de mensajes, gestión del resumen compartido y construcción del contexto combinado completadas y probadas. Pendiente la actualización inteligente del resumen, que se abordará al integrar el agente IA, y la verificación de continuidad del flujo completo entre sesiones.
+- Fase 7 — Integración del agente IA: iniciada. Configuración de Gemini API, dependencias, variables de entorno y conexión real con `gemini-3.5-flash-lite` completadas y verificadas. Pendiente la integración del agente en la aplicación, sus instrucciones, herramientas y flujo de conversación.
+
+### Próximo paso
+
+Continuar con la Fase 7, integrando Pydantic AI en el backend y creando el agente inicial. A continuación, diseñar sus instrucciones y conectar progresivamente el agente con el contexto y la persistencia ya implementados.
+
+### Commits realizados
+
+- `feat: implement message persistence and agent context` — implementación de persistencia de mensajes y construcción del contexto del agente.
+- `feat: configure Gemini API integration` — configuración centralizada, dependencias e integración inicial con Gemini.
+
+Ambos commits quedan registrados localmente, pendientes de push al finalizar la sesión.
+
 *Este documento recoge los principales hitos del camino de desarrollo, no cada cambio o tarea individual.*
