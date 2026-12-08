@@ -6,3 +6,5 @@ alembic
 slowapi
 pytest
 httpx
+pydantic-settings
+pydantic-ai-slim[google]
