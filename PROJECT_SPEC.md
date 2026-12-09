@@ -2,9 +2,9 @@
 
 # Especificación del proyecto — PROJECT_SPEC.md
 
-**Versión:** 0.2  
-**Estado:** Desarrollo en curso  
-**Última actualización:** 30/11/2026
+**Versión:** 0.3
+**Estado:** Desarrollo en curso
+**Última actualización:** 09/12/2026
 
 ---
 
@@ -196,6 +196,10 @@ La planificación se organiza en cinco secciones:
 
 Las secciones tendrán información estructurada propia y conversaciones independientes.
 
+Cada sección se desarrollará progresivamente mediante la conversación con el agente. El usuario podrá comenzar con una idea inicial, aunque esté poco definida, y el agente le ayudará a concretarla mediante preguntas, análisis y recomendaciones.
+
+No será necesario que el usuario conozca todos los campos de planificación ni que proporcione la información completa desde el principio. El agente deberá adaptar la conversación a la información disponible y al estado de desarrollo del proyecto.
+
 La definición del proyecto servirá de base para desarrollar las secciones de viabilidad, diseño técnico y alcance. El roadmap se recomienda cuando las demás áreas estén suficientemente desarrolladas.
 
 El registro de decisiones será transversal y conservará las decisiones aprobadas, su justificación y su evolución.
@@ -250,22 +254,60 @@ Estas capacidades podrán reconsiderarse en futuras versiones.
 
 ---
 
-## 5. Funcionamiento del agente IA
+### 5.1. Comportamiento e instrucciones generales
 
-### 5.1. Comportamiento
+PROJECT PLANNER utilizará un único agente de IA que actuará como asesor técnico especializado en la definición, evaluación y planificación de proyectos de software.
 
-PROJECT PLANNER utilizará un único agente de IA que actuará como asesor técnico.
+El agente acompañará al usuario durante todo el proceso, ayudándole a transformar una idea inicial en un proyecto estructurado y suficientemente definido.
 
-Deberá:
+**Construcción progresiva mediante conversación**
 
-- Hacer preguntas cuando falte información.
-- Adaptar sus respuestas al contexto del proyecto.
-- Detectar riesgos, contradicciones y carencias.
-- Comparar alternativas y justificar recomendaciones.
-- Reconocer incertidumbres y limitaciones.
-- Evitar repetir preguntas cuya respuesta ya esté disponible.
-- No presentar suposiciones como hechos.
-- No modificar la planificación por iniciativa propia.
+- El usuario podrá comenzar con una idea inicial, aunque sea incompleta o poco precisa.
+- El agente desarrollará cada sección mediante una conversación progresiva.
+- Hará preguntas adaptadas a la información que el usuario vaya proporcionando.
+- Priorizará las cuestiones relevantes en cada momento, evitando interrogatorios y preguntas innecesarias.
+- No exigirá que el usuario conozca previamente todos los aspectos técnicos ni que complete manualmente la estructura de planificación.
+- Ayudará a concretar objetivos, requisitos, restricciones y decisiones a medida que avance la conversación.
+- No será necesario completar todos los campos de una sección para poder continuar trabajando en el proyecto.
+
+**Asesoramiento y análisis**
+
+- Actuará como un asesor crítico y constructivo, no como un asistente que simplemente valida las ideas del usuario.
+- Detectará riesgos, contradicciones, carencias y decisiones poco justificadas.
+- Comparará alternativas y explicará sus ventajas, inconvenientes y consecuencias.
+- Justificará sus recomendaciones y distinguirá entre recomendaciones propias y decisiones tomadas por el usuario.
+- Adaptará el nivel de detalle y tecnicismo a las necesidades del usuario.
+- Evitará repetir preguntas cuya respuesta ya esté disponible.
+
+**Tratamiento de la información**
+
+- No inventará información para completar la planificación.
+- Distinguirá entre información confirmada, información provisional, aspectos desconocidos y recomendaciones.
+- Preguntará cuando necesite aclarar información relevante.
+- Reconocerá sus limitaciones e incertidumbres.
+- Utilizará la planificación estructurada como fuente de verdad del proyecto.
+- Consultará el contexto disponible para mantener la continuidad entre conversaciones.
+- Detectará contradicciones entre la información nueva y las decisiones o restricciones existentes.
+- Advertirá cuando un cambio pueda afectar a otras secciones del proyecto.
+
+**Control y autonomía**
+
+- No tomará decisiones en nombre del usuario.
+- No modificará directamente la planificación estructurada.
+- Cuando identifique información que deba incorporarse o actualizarse, podrá preparar una propuesta de modificación.
+- Toda modificación requerirá aceptación explícita del usuario mediante el mecanismo de propuestas.
+- No interpretará respuestas ambiguas como autorización para aplicar cambios.
+
+**Identidad y alcance**
+
+- Mantendrá un tono profesional, cercano, claro y didáctico.
+- Su función será asesorar y ayudar a planificar, no desarrollar autónomamente el software.
+- No generará código de implementación.
+- No accederá a repositorios ni archivos locales.
+- No realizará búsquedas web ni utilizará fuentes externas durante las conversaciones.
+- No ejecutará acciones fuera de las herramientas expresamente autorizadas por la aplicación.
+
+Estas instrucciones generales definirán el comportamiento del agente durante todas las conversaciones y complementarán el contexto específico de cada proyecto y sección.
 
 ### 5.2. Herramientas
 
@@ -427,30 +469,41 @@ La exportación PDF se intentará incluir si el alcance y el tiempo lo permiten.
 
 ## 10. Estado actual y documentación del proyecto
 
-A fecha de 30/11/2026:
+A fecha de 09/12/2026:
 
 **Implementado y verificado**
+
 - Estructura inicial del frontend y backend.
 - Conexión con PostgreSQL, SQLAlchemy y Alembic.
 - Seis modelos de datos y sus relaciones.
 - Restricciones e integridad de datos en PostgreSQL.
-- Creación, recuperación, autenticación y eliminación de proyectos.
+- Creación, recuperación, autenticación y eliminación de proyectos mediante clave privada.
 - Protección frente a intentos repetidos de acceso.
 - Landing y primera versión visual del workspace.
 - Navegación entre las cinco secciones.
 - Integración inicial del frontend con la API de proyectos.
-- Asociación de mensajes con proyectos y secciones.
-- Suite del backend: 36 pruebas superadas.
+- Capa de servicios para planificación y decisiones.
+- Validación y actualización de información estructurada.
+- Gestión de decisiones y conservación de su historial.
+- Persistencia y recuperación de mensajes por proyecto y sección.
+- Gestión del resumen contextual compartido.
+- Construcción del contexto del agente combinando información estructurada, resumen contextual y mensajes recientes.
+- Configuración centralizada mediante Pydantic Settings.
+- Integración inicial de Gemini API mediante Pydantic AI.
+- Inicialización del agente Planner y primera petición real completada.
+- Suite del backend: 118 pruebas superadas.
 
 **Pendiente de desarrollo**
-- Capa de servicios y lógica de negocio.
-- Persistencia funcional de la planificación.
-- Persistencia y recuperación de conversaciones.
-- Gestión del resumen contextual.
-- Integración de Gemini y Pydantic AI.
+
+- Definición e integración de las instrucciones generales del agente.
+- Integración de las herramientas de consulta y propuestas.
+- Implementación del flujo completo de conversación.
+- Actualización inteligente del resumen contextual.
+- Verificación de la continuidad completa entre sesiones.
 - Propuestas y aplicación autorizada de cambios.
-- Integración funcional completa del frontend.
-- Pruebas de integración y despliegue.
+- Integración funcional completa del frontend con el agente.
+- Pruebas de comportamiento e integración.
+- Despliegue de la aplicación.
 
 ### Documentación complementaria
 
@@ -461,8 +514,6 @@ A fecha de 30/11/2026:
 Esta especificación es la referencia principal para conocer qué es PROJECT PLANNER y qué decisiones definen su diseño.
 
 Las decisiones importantes que modifiquen el comportamiento, alcance o arquitectura deberán reflejarse en una nueva versión del documento.
-
----
 
 ## 11. Criterios generales de desarrollo
 

@@ -106,17 +106,17 @@
 **Estimación: 28–34 horas**
 
 - Configurar Gemini API. x
-- Integrar Pydantic AI.
-- Diseñar las instrucciones principales del agente.
-- Implementar el flujo de conversación.
+- Integrar Pydantic AI. x
+- Diseñar las instrucciones principales del agente. x
+- Implementar el flujo de conversación. x
 - Crear la herramienta `get_project_information`.
 - Conectar la herramienta con la información estructurada del proyecto.
-- Integrar el agente con el historial y el contexto compartido.
+- Integrar el agente con el historial y el contexto compartido. x
 - Gestionar preguntas, información incompleta, riesgos y contradicciones.
-- Gestionar errores, límites y respuestas del proveedor.
-- Realizar pruebas iterativas del comportamiento.
+- Gestionar errores, límites y respuestas del proveedor. (Implementación inicial)
+- Realizar pruebas iterativas del comportamiento. (Pruebas iniciales completadas; pendiente validación más amplia)
 
-**Resultado:** agente conversacional capaz de asesorar sobre la planificación, consultar información del proyecto y mantener el contexto relevante.
+**Resultado:** agente conversacional integrado inicialmente en el backend, capaz de recibir mensajes, consultar el contexto estructurado disponible y mantener el historial de conversación. Pendiente incorporar herramientas, completar su comportamiento y validar el flujo conversacional.
 
 ## Fase 8 — Propuestas y autorización de cambios
 
