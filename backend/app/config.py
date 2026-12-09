@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     postgres_db: str
 
     gemini_api_key: str | None = None
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     model_config = SettingsConfigDict(
         env_file=ENV_FILE,

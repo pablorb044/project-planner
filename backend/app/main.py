@@ -9,13 +9,15 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.dependencies import get_current_project
 from app.models import Project, ProjectSection
+from app.security import generate_project_key, hash_project_key
 from app.schemas import (
     ProjectAccessRequest,
     ProjectAccessResponse,
     ProjectCreateResponse,
+    ConversationRequest,
+    ConversationResponse,
 )
-from app.security import generate_project_key, hash_project_key
-
+from app.services.conversation import create_conversation_response
 
 app = FastAPI(title="PROJECT PLANNER API")
 
@@ -130,3 +132,37 @@ def delete_my_project(
         raise
 
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+@app.post(
+    "/projects/me/conversation",
+    response_model=ConversationResponse,
+)
+def send_conversation_message(
+    conversation_request: ConversationRequest,
+    project: Project = Depends(get_current_project),
+    db: Session = Depends(get_db),
+):
+    try:
+        agent_response = create_conversation_response(
+            db=db,
+            project_id=project.id,
+            section_type=conversation_request.section_type,
+            user_content=conversation_request.content,
+        )
+
+        return ConversationResponse(response=agent_response)
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(exc),
+        ) from exc
+
+    except Exception:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail=(
+                "No se ha podido obtener una respuesta del agente. "
+                "Puedes intentarlo de nuevo."
+            ),
+        )

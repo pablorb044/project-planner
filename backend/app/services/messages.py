@@ -1,6 +1,6 @@
 
 from uuid import UUID
-
+from datetime import datetime, timezone
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -31,6 +31,7 @@ def create_message(
         section_id=section_id,
         role=role,
         content=content,
+        created_at=datetime.now(timezone.utc),
     )
 
     db.add(message)
