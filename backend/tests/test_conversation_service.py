@@ -5,6 +5,7 @@ from unittest.mock import Mock
 
 from pydantic_ai.messages import ModelRequest, ModelResponse
 
+from app.agents.dependencies import PlannerDependencies
 from app.models import ContextSummary, Message, Project, ProjectSection
 from app.services.conversation import (
     build_message_history,
@@ -95,6 +96,11 @@ def test_create_conversation_response_persists_both_messages(db_session):
     )
 
     agent.run_sync.assert_called_once()
+    deps = agent.run_sync.call_args.kwargs["deps"]
+
+    assert isinstance(deps, PlannerDependencies)
+    assert deps.db is db_session
+    assert deps.project_id == project_id
     prompt = agent.run_sync.call_args.args[0]
 
     assert "Gestionar proyectos de software" in prompt
@@ -105,7 +111,12 @@ def test_create_conversation_response_persists_both_messages(db_session):
 
     assert agent.run_sync.call_args.kwargs["message_history"] == []
     assert "instructions" not in agent.run_sync.call_args.kwargs
+    usage_limits = agent.run_sync.call_args.kwargs["usage_limits"]
 
+    assert usage_limits.request_limit == 3
+    assert usage_limits.tool_calls_limit == 2
+    assert usage_limits.output_tokens_limit == 2000
+    assert usage_limits.total_tokens_limit == 12000
 
 def test_create_conversation_response_uses_previous_messages(db_session):
     project = Project(key_hash="test_conversation_history")

@@ -9,8 +9,10 @@ from pydantic_ai.messages import (
     TextPart,
     UserPromptPart,
 )
+from pydantic_ai import UsageLimits
 from sqlalchemy.orm import Session
 
+from app.agents.dependencies import PlannerDependencies
 from app.services.context import build_agent_context
 from app.services.messages import create_message
 from app.services.planning import get_section
@@ -84,6 +86,13 @@ def create_conversation_response(
     result = agent.run_sync(
         prompt,
         message_history=message_history,
+        deps=PlannerDependencies(db=db, project_id=project_id),
+        usage_limits=UsageLimits(
+            request_limit=3,
+            tool_calls_limit=2,
+            output_tokens_limit=2000,
+            total_tokens_limit=12000,
+        ),
     )
 
     agent_response = result.output

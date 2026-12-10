@@ -2,9 +2,9 @@
 from pydantic_ai import Agent
 from pydantic_ai.models.google import GoogleModel
 from pydantic_ai.providers.google import GoogleProvider
-
+from app.agents.dependencies import PlannerDependencies
 from app.config import settings
-
+from app.agents.tools import register_planner_tools
 
 PLANNER_INSTRUCTIONS = """
 Eres PROJECT PLANNER, un asesor técnico especializado en la definición,
@@ -94,5 +94,8 @@ model = GoogleModel(
 
 planner_agent = Agent(
     model,
+    deps_type=PlannerDependencies,
     instructions=PLANNER_INSTRUCTIONS,
 )
+
+register_planner_tools(planner_agent)
