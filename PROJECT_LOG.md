@@ -348,4 +348,41 @@ Continuar con la Fase 7, incorporando las herramientas del agente para consultar
 El commit funcional queda registrado localmente. La documentación de la sesión y la actualización de la especificación se registrarán en un commit independiente.
 
 
+---
+
+## Sesión 11 — 10/12/2026
+
+### Hitos alcanzados
+
+- Incorporación de `PlannerDependencies` para proporcionar al agente acceso controlado a la sesión de base de datos y al identificador del proyecto.
+- Implementación de la herramienta `get_project_information`, que permite al agente consultar una sección concreta o recuperar toda la información estructurada del proyecto.
+- Implementación de la herramienta `create_change_proposal`, que permite generar propuestas de modificación sin alterar directamente la planificación.
+- Registro e integración de ambas herramientas en `planner_agent` mediante Pydantic AI.
+- Creación de `proposal_schemas.py` para validar la estructura de las propuestas y restringir las secciones y los campos disponibles.
+- Implementación del servicio de propuestas, con validación de los valores propuestos mediante los schemas de planificación y serialización de estructuras anidadas a JSON.
+- Verificación de que las propuestas se almacenan con estado `pending` y requieren aceptación posterior para modificar la planificación.
+- Incorporación de límites de uso por ejecución mediante `UsageLimits`: máximo de 3 solicitudes al modelo, 2 llamadas a herramientas, 2.000 tokens de salida y 12.000 tokens totales.
+- Revisión del ciclo transaccional del servicio de conversación y de la dependencia de autenticación `get_current_project`, comprobando que la transacción de lectura se cierra antes de realizar la llamada externa a Gemini.
+- Ampliación de los tests de conversación para verificar que los límites de uso se transmiten correctamente a Pydantic AI.
+- Ampliación de los tests de herramientas y propuestas para comprobar su ejecución, validación, aislamiento entre proyectos y persistencia.
+- Ejecución satisfactoria de la suite completa del backend: **139 pruebas superadas, 0 fallidas y 2 warnings de deprecación de SlowAPI**.
+
+### Estado al finalizar la sesión
+
+- Fase 1 — Preparación del entorno: completada.
+- Fase 2 — Base de datos y persistencia: completada.
+- Fase 3 — Acceso y ciclo de vida de proyectos: completada.
+- Fase 4 — Estructura e interfaz del frontend: landing y primera versión visual del workspace implementadas. Pendiente completar su integración funcional.
+- Fase 5 — Servicios y planificación estructurada: completada.
+- Fase 6 — Historial y gestión del contexto: persistencia de mensajes, resumen contextual compartido y construcción del contexto combinado implementados y probados. Pendiente la actualización inteligente del resumen y verificar la continuidad del flujo completo entre sesiones.
+- Fase 7 — Integración del agente IA: agente Gemini integrado con el servicio de conversación, contexto del proyecto y herramientas para consultar información y crear propuestas de cambio. Límites de consumo por ejecución configurados y probados. Pendiente validar el comportamiento conjunto mediante una prueba de integración real con Gemini y completar la actualización inteligente del resumen contextual.
+
+### Próximo paso
+
+Realizar una prueba de integración controlada con Gemini para verificar el funcionamiento conjunto del agente, sus herramientas y la generación de propuestas. Posteriormente, abordar la actualización inteligente del resumen contextual y continuar con la integración funcional del frontend.
+
+### Commits realizados
+
+Pendientes de registrar.
+
 *Este documento recoge los principales hitos del camino de desarrollo, no cada cambio o tarea individual.*

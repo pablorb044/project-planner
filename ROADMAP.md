@@ -109,21 +109,21 @@
 - Integrar Pydantic AI. x
 - Diseñar las instrucciones principales del agente. x
 - Implementar el flujo de conversación. x
-- Crear la herramienta `get_project_information`.
-- Conectar la herramienta con la información estructurada del proyecto.
+- Crear la herramienta `get_project_information`. x
+- Conectar la herramienta con la información estructurada del proyecto. x
 - Integrar el agente con el historial y el contexto compartido. x
 - Gestionar preguntas, información incompleta, riesgos y contradicciones.
-- Gestionar errores, límites y respuestas del proveedor. (Implementación inicial)
-- Realizar pruebas iterativas del comportamiento. (Pruebas iniciales completadas; pendiente validación más amplia)
+- Gestionar errores, límites y respuestas del proveedor. (Implementación inicial; límites por ejecución configurados y probados)
+- Realizar pruebas iterativas del comportamiento. (Pruebas automatizadas completadas; pendiente validación de integración real más amplia)
 
-**Resultado:** agente conversacional integrado inicialmente en el backend, capaz de recibir mensajes, consultar el contexto estructurado disponible y mantener el historial de conversación. Pendiente incorporar herramientas, completar su comportamiento y validar el flujo conversacional.
+**Resultado:** agente conversacional integrado en el backend, con acceso al contexto estructurado y al historial de conversación. Dispone de una herramienta de consulta de información y controles de uso por ejecución. Pendiente completar la validación del comportamiento conversacional y la integración real con Gemini.
 
 ## Fase 8 — Propuestas y autorización de cambios
 
 **Estimación: 16–20 horas**
 
-- Implementar la creación y persistencia de propuestas de modificación.
-- Crear la herramienta `create_change_proposal`.
+- Implementar la creación y persistencia de propuestas de modificación. x
+- Crear la herramienta `create_change_proposal`. x
 - Mostrar al usuario qué quiere cambiar el agente y por qué.
 - Solicitar autorización explícita.
 - Reconocer la aceptación o el rechazo de una propuesta concreta.
@@ -132,7 +132,7 @@
 - Conservar el historial de decisiones sustituidas.
 - Probar que las respuestas ambiguas nunca producen modificaciones.
 
-**Resultado:** el agente puede proponer cambios, pero el usuario conserva siempre el control de la planificación.
+**Resultado:** sistema inicial de propuestas implementado en el backend. El agente puede generar propuestas validadas y persistirlas como pendientes, sin modificar directamente la planificación. Pendiente implementar su presentación, autorización y aplicación controlada.
 
 ## Fase 9 — Integración completa del frontend
 
